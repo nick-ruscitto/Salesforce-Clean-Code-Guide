@@ -326,6 +326,21 @@ An action that sends a message, deletes data, or reaches a system outside Salesf
 
 ## Prompt Templates
 
+#### Choose between a template and an Apex action
+An agent can get what it needs from an Apex action directly, or from a prompt template action, which may itself call Apex. The two are not interchangeable.
+
+| | Apex action | Prompt template action |
+|---|---|---|
+| Output | Facts, returned the same way every time | Text written by a model |
+| Model calls per turn | One: the agent's reply | Two: the template's, then the agent's reply |
+| Who writes the reply | The agent, from the facts | The template, though the agent may rewrite it |
+| Used outside the agent | Apex only | The same template on a record page, in a flow, or from Apex |
+
+* **Use an Apex action when the agent needs facts.** Return structured data and let the agent write from it. It is cheaper, faster, and the facts are tested code
+* **Use a prompt template when the writing itself has to be controlled,** such as a fixed format with set sections, or when the same writing is needed outside the agent
+* **When a template's output must reach the user as written,** show it directly rather than letting the agent pass it on. An agent given finished text tends to rewrite it in its own words
+* **Every template call is a model call,** paid for in credits and waited for. A template that calls another template is two calls, so do not nest templates to share wording; keep shared wording in one Apex class and send it to the template as an input, as described in [Exchange structured data as JSON](#exchange-structured-data-as-json)
+
 #### Invoke templates through an interface
 Call a prompt template from a class that implements an interface, so that tests can replace it. `ConnectApi` cannot be called from a unit test.
 
