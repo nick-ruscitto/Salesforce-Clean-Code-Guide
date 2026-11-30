@@ -1,7 +1,7 @@
 import { LightningElement, api } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import createContact from '@salesforce/apex/ContactFormController.createContact';
-import { messageFrom } from 'c/apexErrors';
+import { getErrorMessage } from 'c/errorMessages';
 
 export default class NewContactForm extends LightningElement {
 	@api accountId;
@@ -41,7 +41,7 @@ export default class NewContactForm extends LightningElement {
 			this.dispatchEvent(new ShowToastEvent({ title: 'Contact created', variant: 'success' }));
 			this.dispatchEvent(new CustomEvent('contactsaved', { detail: { contactId } }));
 		} catch (error) {
-			this.errorMessage = messageFrom(error);
+			this.errorMessage = getErrorMessage(error);
 		} finally {
 			this.isSaving = false;
 		}

@@ -1,6 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import getAccountById from '@salesforce/apex/AccountController.getAccountById';
-import { messageFrom } from 'c/apexErrors';
+import { getErrorMessage } from 'c/errorMessages';
 
 export default class AccountContainer extends LightningElement {
 	@api recordId;
@@ -21,7 +21,7 @@ export default class AccountContainer extends LightningElement {
 			this.errorMessage = undefined;
 		} catch (error) {
 			this.account = undefined;
-			this.errorMessage = messageFrom(error);
+			this.errorMessage = getErrorMessage(error);
 		}
 	}
 }

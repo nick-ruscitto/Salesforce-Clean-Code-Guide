@@ -1,6 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import getContactsByAccountId from '@salesforce/apex/ContactController.getContactsByAccountId';
-import { messageFrom } from 'c/apexErrors';
+import { getErrorMessage } from 'c/errorMessages';
 
 export default class AccountContactList extends LightningElement {
 	@api accountId;
@@ -44,7 +44,7 @@ export default class AccountContactList extends LightningElement {
 			this.errorMessage = undefined;
 		} catch (error) {
 			this.contacts = [];
-			this.errorMessage = messageFrom(error);
+			this.errorMessage = getErrorMessage(error);
 		}
 	}
 }

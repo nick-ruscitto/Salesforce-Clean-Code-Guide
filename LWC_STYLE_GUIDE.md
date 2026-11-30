@@ -343,15 +343,15 @@ export function removeByIndex(array, index) {
 
 -   **Do** load data in `connectedCallback`, or in the setter of the `@api` property the data depends on
 -   **Do** refresh by calling the load method again
--   **Do** turn Apex errors into messages in one shared module
+-   **Do** turn errors into messages in one shared module
 -   **Do** mark an Apex method `cacheable=true` only when the component can show stale data. An imperative call to a cacheable method can return the cached result, so a method whose results must reflect a change the user just made is not cacheable
 
 ```javascript
-// lwc/apexErrors/apexErrors.js
+// lwc/errorMessages/errorMessages.js
 
 const DEFAULT_MESSAGE = 'Something went wrong. Try again, and contact support if it keeps happening.';
 
-export function messageFrom(error) {
+export function getErrorMessage(error) {
 	if (Array.isArray(error?.body)) {
 		return error.body.map((entry) => entry.message).join(', ');
 	}
@@ -363,7 +363,7 @@ export function messageFrom(error) {
 ```javascript
 import { LightningElement, api } from 'lwc';
 import getContactsByAccountId from '@salesforce/apex/ContactController.getContactsByAccountId';
-import { messageFrom } from 'c/apexErrors';
+import { getErrorMessage } from 'c/errorMessages';
 
 export default class AccountContactList extends LightningElement {
 	@api accountId;
@@ -385,7 +385,7 @@ export default class AccountContactList extends LightningElement {
 			this.errorMessage = undefined;
 		} catch (error) {
 			this.contacts = [];
-			this.errorMessage = messageFrom(error);
+			this.errorMessage = getErrorMessage(error);
 		}
 	}
 }
