@@ -187,21 +187,24 @@ private static Account buildMockAccount(Id ownerId) {
 	AccountController.accountAccessor = new AccountDataAccessorMock();
 	Id unknownAccountId = MockIdGenerator.getMockId(Account.sObjectType);
 
-	Boolean exceptionThrown = false;
+	String exceptionMessage;
 
 	Test.startTest();
 		try {
 			AccountController.changeAccountOwnership(unknownAccountId);
+			Assert.fail('Expected a QueryException');
 		} catch (QueryException e) {
-			exceptionThrown = true;
+			exceptionMessage = e.getMessage();
 		}
 	Test.stopTest();
 
-	Assert.isTrue(exceptionThrown);
+	Assert.areEqual('Account not found', exceptionMessage);
 }
 ```
 
 Much like `@testSetup` methods, the `buildMockAccount()` method creates the mock record so that a database interaction is not needed. This test method now only checks to make sure the method it is testing changes the owner of the Account record. The test methods for the methods in Data Accessor classes should actually run DML and queries across the associated objects to account for backend interactions. This example also shows both a positive and negative test case. Unit tests should cover the full spectrum of possible outcomes of the code, not just what ideally should happen.
+
+To test that code throws an exception, call it in a `try` block and follow the call with `Assert.fail()`. If the code returns without throwing, `Assert.fail()` fails the test. An assertion failure cannot be caught, so the `catch` block does not hide it. Catch the specific exception the code should throw, keep its message, and check the message after `Test.stopTest()` with the other assertions.
 
 ## Unit Tests and Integration Tests
 

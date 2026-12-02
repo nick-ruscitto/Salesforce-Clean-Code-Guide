@@ -35,19 +35,17 @@ private class ContactFormControllerTest {
 		ContactDataAccessorMock contactMock = new ContactDataAccessorMock();
 		ContactFormController.contactAccessor = contactMock;
 
-		Boolean exceptionThrown = false;
-		String exceptionMessage = '';
+		String exceptionMessage;
 
 		Test.startTest();
 			try {
 				ContactFormController.createContact(new Contact(LastName = '', AccountId = testAccountId));
+				Assert.fail('Expected an AuraHandledException');
 			} catch (AuraHandledException e) {
-				exceptionThrown = true;
 				exceptionMessage = e.getMessage();
 			}
 		Test.stopTest();
 
-		Assert.isTrue(exceptionThrown, 'Should throw AuraHandledException');
 		Assert.areEqual('Enter a Last Name to save this contact.', exceptionMessage, 'Should have correct error message');
 
 		List<Contact> insertedContacts = (List<Contact>) contactMock.getRecords();
@@ -59,19 +57,17 @@ private class ContactFormControllerTest {
 		ContactDataAccessorMock contactMock = new ContactDataAccessorMock();
 		ContactFormController.contactAccessor = contactMock;
 
-		Boolean exceptionThrown = false;
-		String exceptionMessage = '';
+		String exceptionMessage;
 
 		Test.startTest();
 			try {
 				ContactFormController.createContact(new Contact(LastName = 'Doe'));
+				Assert.fail('Expected an AuraHandledException');
 			} catch (AuraHandledException e) {
-				exceptionThrown = true;
 				exceptionMessage = e.getMessage();
 			}
 		Test.stopTest();
 
-		Assert.isTrue(exceptionThrown, 'Should throw AuraHandledException');
 		Assert.areEqual('Choose an account for this contact.', exceptionMessage, 'Should have correct error message');
 
 		List<Contact> insertedContacts = (List<Contact>) contactMock.getRecords();

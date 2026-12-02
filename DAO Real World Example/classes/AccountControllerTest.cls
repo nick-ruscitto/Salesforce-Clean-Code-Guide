@@ -32,19 +32,17 @@ private class AccountControllerTest {
 		AccountDataAccessorMock accountMock = new AccountDataAccessorMock();
 		AccountController.accountAccessor = accountMock;
 
-		Boolean exceptionThrown = false;
-		String exceptionMessage = '';
+		String exceptionMessage;
 
 		Test.startTest();
 			try {
 				AccountController.getAccountById(null);
+				Assert.fail('Expected an AuraHandledException');
 			} catch (AuraHandledException e) {
-				exceptionThrown = true;
 				exceptionMessage = e.getMessage();
 			}
 		Test.stopTest();
 
-		Assert.isTrue(exceptionThrown, 'Should throw AuraHandledException');
 		Assert.areEqual('Account ID is required', exceptionMessage, 'Should have correct error message');
 	}
 
@@ -55,16 +53,17 @@ private class AccountControllerTest {
 		AccountDataAccessorMock accountMock = new AccountDataAccessorMock();
 		AccountController.accountAccessor = accountMock;
 
-		Boolean exceptionThrown = false;
+		String exceptionMessage;
 
 		Test.startTest();
 			try {
 				AccountController.getAccountById(testAccountId);
+				Assert.fail('Expected an AuraHandledException');
 			} catch (AuraHandledException e) {
-				exceptionThrown = true;
+				exceptionMessage = e.getMessage();
 			}
 		Test.stopTest();
 
-		Assert.isTrue(exceptionThrown, 'Should throw AuraHandledException for non-existent account');
+		Assert.areEqual('Account not found', exceptionMessage, 'Should say the account was not found');
 	}
 }

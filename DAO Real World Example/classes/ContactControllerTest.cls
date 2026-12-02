@@ -52,19 +52,17 @@ private class ContactControllerTest {
 		ContactDataAccessorMock contactMock = new ContactDataAccessorMock();
 		ContactController.contactAccessor = contactMock;
 
-		Boolean exceptionThrown = false;
-		String exceptionMessage = '';
+		String exceptionMessage;
 
 		Test.startTest();
 			try {
 				ContactController.getContactsByAccountId(null);
+				Assert.fail('Expected an AuraHandledException');
 			} catch (AuraHandledException e) {
-				exceptionThrown = true;
 				exceptionMessage = e.getMessage();
 			}
 		Test.stopTest();
 
-		Assert.isTrue(exceptionThrown, 'Should throw AuraHandledException');
 		Assert.areEqual('Account ID is required', exceptionMessage, 'Should have correct error message');
 	}
 }
