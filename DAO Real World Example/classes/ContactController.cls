@@ -5,7 +5,7 @@ public with sharing class ContactController {
 	@AuraEnabled
 	public static List<Contact> getContactsByAccountId(Id accountId) {
 		if (accountId == null) {
-			throw UserFacingError.withMessage('Account ID is required');
+			throw UserFacingError.buildException('Account ID is required');
 		}
 
 		return contactAccessor.getContactsByAccountId(accountId);

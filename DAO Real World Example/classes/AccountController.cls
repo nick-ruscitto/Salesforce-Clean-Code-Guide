@@ -5,13 +5,13 @@ public with sharing class AccountController {
 	@AuraEnabled(cacheable=true)
 	public static Account getAccountById(Id accountId) {
 		if (accountId == null) {
-			throw UserFacingError.withMessage('Account ID is required');
+			throw UserFacingError.buildException('Account ID is required');
 		}
 
 		List<Account> accounts = accountAccessor.getAccountsByIds(new Set<Id>{ accountId });
 
 		if (accounts.isEmpty()) {
-			throw UserFacingError.withMessage('Account not found');
+			throw UserFacingError.buildException('Account not found');
 		}
 
 		return accounts[0];

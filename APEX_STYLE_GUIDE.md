@@ -794,7 +794,7 @@ Exceptions thrown from `@AuraEnabled` methods should be an `AuraHandledException
 ```java
 public with sharing class UserFacingError {
 
-	public static AuraHandledException withMessage(String message) {
+	public static AuraHandledException buildException(String message) {
 		AuraHandledException error = new AuraHandledException(message);
 		error.setMessage(message);
 		return error;
@@ -802,7 +802,7 @@ public with sharing class UserFacingError {
 }
 ```
 ```java
-throw UserFacingError.withMessage('Account ID is required');
+throw UserFacingError.buildException('Account ID is required');
 ```
 
 #### Prefer exceptions to error codes

@@ -5,11 +5,11 @@ public with sharing class ContactFormController {
 	@AuraEnabled
 	public static Id createContact(Contact newContact) {
 		if (String.isBlank(newContact.LastName)) {
-			throw UserFacingError.withMessage('Enter a Last Name to save this contact.');
+			throw UserFacingError.buildException('Enter a Last Name to save this contact.');
 		}
 
 		if (newContact.AccountId == null) {
-			throw UserFacingError.withMessage('Choose an account for this contact.');
+			throw UserFacingError.buildException('Choose an account for this contact.');
 		}
 
 		contactAccessor.insertRecords(new List<Contact>{ newContact });
